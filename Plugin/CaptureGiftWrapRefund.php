@@ -19,13 +19,13 @@ class CaptureGiftWrapRefund
     ) {
     }
 
-    public function beforeCreateByOrder(CreditmemoFactory $subject, Order $order, array $data = []): null
+    public function beforeCreateByOrder(CreditmemoFactory $subject, Order $order, array $data = []): ?array
     {
         $this->capture($data);
         return null;
     }
 
-    public function beforeCreateByInvoice(CreditmemoFactory $subject, Invoice $invoice, array $data = []): null
+    public function beforeCreateByInvoice(CreditmemoFactory $subject, Invoice $invoice, array $data = []): ?array
     {
         $this->capture($data);
         return null;
