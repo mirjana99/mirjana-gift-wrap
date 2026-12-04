@@ -1,0 +1,12 @@
+<!-- ko if: isAvailable -->
+<div class="field choice gift-wrap">
+    <input type="checkbox"
+           class="checkbox"
+           id="mirjana-gift-wrap"
+           data-bind="checked: selected"/>
+    <label class="label" for="mirjana-gift-wrap">
+        <span data-bind="i18n: 'Gift wrap my order'"></span>
+        <span data-bind="text: '(+' + getPrice() + ')'"></span>
+    </label>
+</div>
+<!-- /ko -->

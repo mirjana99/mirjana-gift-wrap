@@ -1,0 +1,22 @@
+<?xml version="1.0"?>
+<schema xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:Setup/Declaration/Schema/etc/schema.xsd">
+    <table name="quote">
+        <column xsi:type="smallint" name="gift_wrap" unsigned="true" nullable="false" default="0" comment="Gift Wrap Requested"/>
+    </table>
+    <table name="quote_address">
+        <column xsi:type="decimal" name="gift_wrap_amount" scale="4" precision="20" unsigned="false" nullable="true" comment="Gift Wrap Amount"/>
+        <column xsi:type="decimal" name="base_gift_wrap_amount" scale="4" precision="20" unsigned="false" nullable="true" comment="Base Gift Wrap Amount"/>
+    </table>
+    <table name="sales_order">
+        <column xsi:type="decimal" name="gift_wrap_amount" scale="4" precision="20" unsigned="false" nullable="true" comment="Gift Wrap Amount"/>
+        <column xsi:type="decimal" name="base_gift_wrap_amount" scale="4" precision="20" unsigned="false" nullable="true" comment="Base Gift Wrap Amount"/>
+    </table>
+    <table name="sales_invoice">
+        <column xsi:type="decimal" name="gift_wrap_amount" scale="4" precision="20" unsigned="false" nullable="true" comment="Gift Wrap Amount"/>
+        <column xsi:type="decimal" name="base_gift_wrap_amount" scale="4" precision="20" unsigned="false" nullable="true" comment="Base Gift Wrap Amount"/>
+    </table>
+    <table name="sales_creditmemo">
+        <column xsi:type="decimal" name="gift_wrap_amount" scale="4" precision="20" unsigned="false" nullable="true" comment="Gift Wrap Amount"/>
+        <column xsi:type="decimal" name="base_gift_wrap_amount" scale="4" precision="20" unsigned="false" nullable="true" comment="Base Gift Wrap Amount"/>
+    </table>
+</schema>

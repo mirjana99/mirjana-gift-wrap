@@ -1,0 +1,31 @@
+{
+    "quote": {
+        "column": {
+            "gift_wrap": true
+        }
+    },
+    "quote_address": {
+        "column": {
+            "gift_wrap_amount": true,
+            "base_gift_wrap_amount": true
+        }
+    },
+    "sales_order": {
+        "column": {
+            "gift_wrap_amount": true,
+            "base_gift_wrap_amount": true
+        }
+    },
+    "sales_invoice": {
+        "column": {
+            "gift_wrap_amount": true,
+            "base_gift_wrap_amount": true
+        }
+    },
+    "sales_creditmemo": {
+        "column": {
+            "gift_wrap_amount": true,
+            "base_gift_wrap_amount": true
+        }
+    }
+}

@@ -1,0 +1,15 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+    <preference for="Mirjana\GiftWrap\Api\GiftWrapManagementInterface" type="Mirjana\GiftWrap\Model\GiftWrapManagement"/>
+    <preference for="Mirjana\GiftWrap\Api\GuestGiftWrapManagementInterface" type="Mirjana\GiftWrap\Model\GuestGiftWrapManagement"/>
+
+    <type name="Magento\Quote\Api\CartRepositoryInterface">
+        <plugin name="mirjana_gift_wrap_cart_extension" type="Mirjana\GiftWrap\Plugin\AddGiftWrapToCart"/>
+    </type>
+    <type name="Magento\Sales\Model\Order\CreditmemoFactory">
+        <plugin name="mirjana_gift_wrap_refund_amount" type="Mirjana\GiftWrap\Plugin\CaptureGiftWrapRefund"/>
+    </type>
+    <type name="Magento\Sales\Api\OrderRepositoryInterface">
+        <plugin name="mirjana_gift_wrap_order_extension" type="Mirjana\GiftWrap\Plugin\AddGiftWrapToOrder"/>
+    </type>
+</config>

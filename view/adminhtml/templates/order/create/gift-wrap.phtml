@@ -1,0 +1,27 @@
+<?php
+/**
+ * @var \Mirjana\GiftWrap\Block\Adminhtml\Order\Create\GiftWrap $block
+ * @var \Magento\Framework\Escaper $escaper
+ * @var \Magento\Framework\View\Helper\SecureHtmlRenderer $secureRenderer
+ */
+?>
+<?php if ($block->isAvailable()): ?>
+    <div class="admin__field admin__field-option mirjana-gift-wrap">
+        <input type="checkbox"
+               id="mirjana_gift_wrap"
+               class="admin__control-checkbox"
+               value="1"
+               <?= /* @noEscape */ $block->isSelected() ? 'checked="checked"' : '' ?>/>
+        <label for="mirjana_gift_wrap" class="admin__field-label">
+            <?= $escaper->escapeHtml(__('Gift wrap this order')) ?>
+            (<?= $escaper->escapeHtml($block->getLabel()) ?>,
+            <?= $escaper->escapeHtml($block->getFormattedPrice()) ?>)
+        </label>
+    </div>
+    <?= /* @noEscape */ $secureRenderer->renderEventListenerAsTag(
+        'onchange',
+        "order.loadArea(['shipping_method', 'totals', 'billing_method'], true, "
+            . "{'order[gift_wrap]': this.checked ? 1 : 0})",
+        'input#mirjana_gift_wrap'
+    ) ?>
+<?php endif; ?>

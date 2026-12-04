@@ -1,0 +1,32 @@
+type Mutation {
+    setGiftWrapOnCart(input: SetGiftWrapOnCartInput! @doc(description: "The cart and whether it should be gift wrapped.")): SetGiftWrapOnCartOutput @resolver(class: "Mirjana\\GiftWrap\\Model\\Resolver\\SetGiftWrapOnCart") @doc(description: "Add or remove gift wrapping for the whole order.")
+}
+
+input SetGiftWrapOnCartInput @doc(description: "Defines the gift wrap choice for a cart.") {
+    cart_id: String! @doc(description: "The unique ID of a `Cart` object.")
+    enabled: Boolean! @doc(description: "True to gift wrap the order, false to remove it.")
+}
+
+type SetGiftWrapOnCartOutput @doc(description: "Contains the cart after the gift wrap choice was applied.") {
+    cart: Cart! @doc(description: "The updated cart.")
+}
+
+type Cart {
+    gift_wrap: CartGiftWrap @resolver(class: "Mirjana\\GiftWrap\\Model\\Resolver\\CartGiftWrap") @doc(description: "Gift wrap option for the cart. Null when the feature is disabled.")
+}
+
+type CartGiftWrap @doc(description: "Gift wrap details for a cart.") {
+    available: Boolean! @doc(description: "Whether gift wrap can be added right now. False for empty or virtual-only carts.")
+    selected: Boolean! @doc(description: "Whether the customer chose gift wrap.")
+    label: String! @doc(description: "The name shown to the customer.")
+    price: Money! @doc(description: "The price of gift wrapping in the cart currency.")
+    amount: Money! @doc(description: "The amount added to this cart's totals. Zero when not applied.")
+}
+
+type CartPrices {
+    gift_wrap: Money @resolver(class: "Mirjana\\GiftWrap\\Model\\Resolver\\CartPricesGiftWrap") @doc(description: "The gift wrap fee included in the grand total. Null when not applied.")
+}
+
+type CustomerOrder {
+    gift_wrap: Money @resolver(class: "Mirjana\\GiftWrap\\Model\\Resolver\\OrderGiftWrap") @doc(description: "The gift wrap fee charged for the order. Null when the order was not gift wrapped.")
+}

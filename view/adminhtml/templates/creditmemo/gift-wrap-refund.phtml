@@ -1,0 +1,42 @@
+<?php
+/**
+ * @var \Mirjana\GiftWrap\Block\Adminhtml\Creditmemo\GiftWrapRefund $block
+ * @var \Magento\Framework\Escaper $escaper
+ * @var \Magento\Framework\View\Helper\SecureHtmlRenderer $secureRenderer
+ */
+?>
+<?php if ($block->getCreditmemo()): ?>
+    <tr>
+        <td class="label">
+            <?= $escaper->escapeHtml($block->getFieldLabel()) ?>
+            <div id="gift_wrap_amount_adv"></div>
+        </td>
+        <td>
+            <input type="text"
+                   name="creditmemo[gift_wrap_amount]"
+                   value="<?= $escaper->escapeHtmlAttr($block->getValue()) ?>"
+                   class="input-text admin__control-text not-negative-amount"
+                   id="gift_wrap_amount"/>
+        </td>
+    </tr>
+    <?php $scriptString = <<<script
+        require(['prototype'], function () {
+            var field = $('gift_wrap_amount');
+            if (!field) {
+                return;
+            }
+            field.advaiceContainer = $('gift_wrap_amount_adv');
+            // Changing the amount needs "Update Totals", same as the core refund fields.
+            field.observe('focus', function () {
+                if ($$('button[class="scalable update-button disabled"]').size() > 0) {
+                    enableElements('submit-button');
+                }
+            });
+            field.observe('change', function () {
+                enableElements('submit-button');
+            });
+        });
+script;
+    ?>
+    <?= /* @noEscape */ $secureRenderer->renderTag('script', [], $scriptString, false) ?>
+<?php endif; ?>
